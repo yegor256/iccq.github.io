@@ -7,6 +7,9 @@ title: "IEEE Electronic Copyright Form"
 permalink: /ecf.html
 ---
 
+![ieee](/images/ieee.svg)
+{: .nonprofit}
+
 ## IEEE eCF Form
 
 Review the information in this form and click "Submit" to transfer
