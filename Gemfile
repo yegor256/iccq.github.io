@@ -6,6 +6,7 @@
 source 'https://rubygems.org'
 
 gem 'jekyll', '~>4.4'
+gem 'bigdecimal', '~>4.1'
 gem 'jekyll-redirect-from', '~>0.16'
 gem 'jekyll-bits', '~>0.15'
 gem 'jekyll-feed', '~>0.17'
