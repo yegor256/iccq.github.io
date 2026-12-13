@@ -1,0 +1,49 @@
+% SPDX-FileCopyrightText: Copyright (c) 2020-2026 Yegor Bugayenko
+% SPDX-License-Identifier: MIT
+
+\documentclass{ad}
+\adsetup{paperwidth=1280bp, paperheight=720bp, margin=0bp}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\TPHorizModule}{1bp}
+\setlength{\TPVertModule}{1bp}
+\begin{document}
+\null
+
+\begin{textblock}{640}(0,0)
+  \textcolor{red}{\rule{640bp}{720bp}}
+\end{textblock}
+
+\begin{textblock}{312}(31,32)
+  \includegraphics[width=312bp]{speaker}
+\end{textblock}
+
+\begin{textblock}{588}[0,1](31,675)
+  \fontsize{50}{54}\selectfont
+  \color{white}
+  {\fontsize{63}{72}\selectfont Yegor Bugayenko}
+
+  \vspace*{54bp}
+  Welcome speech on \\
+  behalf of Organization \\
+  Committee
+\end{textblock}
+
+\begin{textblock}{151}[1,0](1250,30)
+  \includegraphics[width=151bp]{../images/logo/logo}
+\end{textblock}
+
+\begin{textblock}{542}[1,1](1250,674)
+  \fontsize{50}{54}\selectfont
+  \raggedleft
+  \color{black}
+  The 5th \\
+  International \\
+  Conference on Code \\
+  Quality (ICCQ'25) \\[54bp]
+  13 February, 2025 \\
+  Ural Federal University \\
+  Ekaterinburg, Russia
+\end{textblock}
+
+\end{document}
