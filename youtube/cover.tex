@@ -7,6 +7,10 @@
 \renewcommand{\familydefault}{\sfdefault}
 \setlength{\TPHorizModule}{1bp}
 \setlength{\TPVertModule}{1bp}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\ordinal}[1]{#1\ifcase#1\or st\or nd\or rd\else th\fi}
+\input{details.tex}
 \begin{document}
 \null
 
@@ -15,18 +19,16 @@
 \end{textblock}
 
 \begin{textblock}{312}(31,32)
-  \includegraphics[width=312bp]{speaker}
+  \includegraphics[width=312bp]{photo}
 \end{textblock}
 
 \begin{textblock}{588}[0,1](31,675)
   \fontsize{50}{54}\selectfont
   \color{white}
-  {\fontsize{63}{72}\selectfont Yegor Bugayenko}
+  {\fontsize{63}{72}\selectfont \speaker}
 
   \vspace*{54bp}
-  Welcome speech on \\
-  behalf of Organization \\
-  Committee
+  \talk
 \end{textblock}
 
 \begin{textblock}{151}[1,0](1250,30)
@@ -37,13 +39,12 @@
   \fontsize{50}{54}\selectfont
   \raggedleft
   \color{black}
-  The 5th \\
+  The \ordinal{\the\numexpr\edition-2020\relax} \\
   International \\
   Conference on Code \\
-  Quality (ICCQ'25) \\[54bp]
-  13 February, 2025 \\
-  Ural Federal University \\
-  Ekaterinburg, Russia
+  Quality (ICCQ'\the\numexpr\edition-2000\relax) \\[54bp]
+  \schedule \\
+  \venue
 \end{textblock}
 
 \end{document}
