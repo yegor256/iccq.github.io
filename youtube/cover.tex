@@ -9,7 +9,7 @@
 \setlength{\TPVertModule}{1bp}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
-\newcommand{\ordinal}[1]{#1\ifcase#1\or st\or nd\or rd\else th\fi}
+\usepackage{nth}
 \newsavebox{\credit}
 \newcount\percent
 \newcommand{\compose}[1]{%
@@ -52,7 +52,7 @@
   \fontsize{50}{54}\selectfont
   \raggedleft
   \color{black}
-  The \ordinal{\the\numexpr\edition-2020\relax} \\
+  The \nth{\the\numexpr\edition-2020\relax} \\
   International \\
   Conference on Code \\
   Quality (ICCQ'\the\numexpr\edition-2000\relax) \\[54bp]
