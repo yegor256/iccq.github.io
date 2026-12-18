@@ -6,3 +6,6 @@ cristal = "cristal"
 Neum = "Neum"
 Normale = "Normale"
 SOM = "SOM"
+
+# English ordinal suffix used by the LaTeX ordinal macro.
+nd = "nd"
