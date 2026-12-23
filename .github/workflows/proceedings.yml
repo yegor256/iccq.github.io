@@ -18,6 +18,8 @@ name: proceedings
       - 'images/**'
       - 'proceedings/**'
       - '.github/workflows/proceedings.yml'
+permissions:
+  contents: read
 jobs:
   proceedings:
     timeout-minutes: 15
