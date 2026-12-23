@@ -7,8 +7,11 @@ name: cfps
   push:
     branches: master
     paths: ['cfp/**', '.github/workflows/cfps.yml']
+  pull_request:
+    branches: master
+    paths: ['cfp/**', '.github/workflows/cfps.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   cfp:
     timeout-minutes: 15
@@ -24,7 +27,24 @@ jobs:
           texlive_version: 2026
       - run: make -C cfp
       - run: make -C cfp collect
-      - run: mv cfp/output .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cfps
+          path: cfp/output
+          if-no-files-found: error
+  deploy:
+    needs: cfp
+    if: github.event_name == 'push'
+    timeout-minutes: 15
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: cfps
+          path: output
       - uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: pdf
