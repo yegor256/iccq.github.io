@@ -8,6 +8,7 @@ name: proceedings
     branches:
       - master
     paths:
+      - 'cfp/*.pdf'
       - 'images/**'
       - 'proceedings/**'
       - '.github/workflows/proceedings.yml'
@@ -15,6 +16,7 @@ name: proceedings
     branches:
       - master
     paths:
+      - 'cfp/*.pdf'
       - 'images/**'
       - 'proceedings/**'
       - '.github/workflows/proceedings.yml'
@@ -32,7 +34,7 @@ jobs:
       - run: sudo gem install texqc:0.9.1 texsc:0.8.0
       - uses: zauguin/install-texlive@v4.5.1
         with:
-          packages: scheme-basic babel-russian catchfile charter cm-super csquotes cyrillic ec enumitem epstopdf-pkg erewhon eso-pic etoolbox fancyhdr geometry graphics hyphen-russian ifplatform imakeidx koma-script lastpage latexmk microtype pdflscape pdfpages pgf psnfss refcount setspace svg tocloft transparent trimspaces xcolor xkeyval
+          packages: scheme-basic babel-russian catchfile charter cm-super csquotes cyrillic ec enumitem epstopdf-pkg erewhon eso-pic etoolbox fancyhdr geometry graphics hyphen-russian ifplatform imakeidx koma-script lastpage latexmk lm microtype pdflscape pdfpages pgf psnfss refcount setspace svg textpos tocloft transparent trimspaces xcolor xkeyval
           texlive_version: 2026
       # The papers are not in Git for copyright reasons, that's why a sample
       # PDF stands in for each of them.
@@ -41,5 +43,5 @@ jobs:
             dir=$(dirname "${book}")
             mkdir -p "${dir}/papers"
             sed -n 's/^\\paper{\(.*\)}$/\1/p' "${book}" | xargs -I{} cp images/sample-sigplan.pdf "${dir}/papers/{}.pdf"
-            make -C "${dir}" -f ../Makefile book.pdf texqc texsc
+            make -C "${dir}" -f ../Makefile book.pdf cover.pdf texqc texsc
           done
