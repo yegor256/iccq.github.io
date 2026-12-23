@@ -32,7 +32,9 @@ clean:
 
 ieee: ieee-package-list/package.txt
 
-ieee-package-list/package.txt: book.pdf cover.pdf Makefile
+ieee-package-list/package.txt: book.pdf cover.pdf Makefile \
+	date.txt location.txt ieee-record.txt ieee-part.txt issn.txt isbn.txt \
+	../make-ieee-package-list.rb ../make-ieee-package.sh
 	../make-ieee-package.sh
 
 booklet.pdf: ieee
