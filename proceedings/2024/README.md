@@ -17,7 +17,7 @@ You need to have (they all are Homebrew installable)
 [`aspell`](http://aspell.net/),
 [`gs`](https://www.ghostscript.com/),
 LaTeX,
-Ruby 2.6+,
+Ruby 3.3+,
 and
 [Bundler](https://bundler.io/)
 installed.
