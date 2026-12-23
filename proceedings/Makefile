@@ -8,6 +8,7 @@ all: book.pdf cover.pdf texsc texqc ieee booklet.pdf book-cmyk.pdf cover-cmyk.pd
 test: all
 
 install:
+	gem install qbash
 	gem install texsc
 	gem install texqc
 
