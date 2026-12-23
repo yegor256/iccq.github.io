@@ -35,13 +35,13 @@ end
 
 File.readlines(File.join(dir, 'book.toc')).each do |t|
   next unless t.start_with?('\contentsline {section}')
-  m = t.scan(/\{([^\}]+)\}*/)
+  m = t.gsub(/(?!\\contentsline)\\[a-z]+ *\{([^{}]*)\}/i, '\1').scan(/\{([^\}]+)\}*/)
   title = m[1][0].strip
   first = m[2][0].strip.to_i
   tail = pages.values.find { |p| p[:first] == first }
   last = tail.nil? ? first : tail[:last]
   qbash("pdfseparate #{book} -f #{first} -l #{last} %d.pdf")
-  fname = format('%s.pdf', title.downcase.gsub(/[^a-z]/, '-').gsub(/--/, '-'))
+  fname = format('%s.pdf', title.downcase.gsub(/[^a-z]/, '-').gsub(/-+/, '-'))
   qbash("qpdf --warning-exit-0 --min-version=1.7 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
   (first..last).each { |p| FileUtils.rm("#{p}.pdf") }
   type = 'commentary'
