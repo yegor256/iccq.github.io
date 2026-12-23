@@ -40,4 +40,4 @@ ieee-package-list/package.txt: book.pdf cover.pdf Makefile \
 	../make-ieee-package.sh
 
 booklet.pdf: ieee
-	qpdf --empty --pages ieee-package-list/*.pdf -- iccq-2021-booklet.pdf
+	qpdf --empty --pages ieee-package-list/*.pdf -- $@
