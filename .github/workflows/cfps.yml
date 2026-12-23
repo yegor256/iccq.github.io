@@ -6,10 +6,10 @@ name: cfps
 'on':
   push:
     branches: master
-    paths: ['cfp/**', '.github/workflows/cfps.yml']
+    paths: ['cfp/**', 'images/**', '_sass/_colors.scss', 'scripts/make-colors.sh', '.github/workflows/cfps.yml']
   pull_request:
     branches: master
-    paths: ['cfp/**', '.github/workflows/cfps.yml']
+    paths: ['cfp/**', 'images/**', '_sass/_colors.scss', 'scripts/make-colors.sh', '.github/workflows/cfps.yml']
 permissions:
   contents: read
 jobs:
