@@ -18,4 +18,8 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - uses: volodya-lombrozo/pdd-action@69842b56627431c5f232f5ea2dc2fca82f409c54  # master
+      - run: |
+          sudo apt-get update --yes --fix-missing
+          sudo apt-get install --yes libmagic-dev
+      - run: sudo gem install pdd:0.24.2
+      - run: pdd --file=/dev/null
