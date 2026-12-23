@@ -16,7 +16,9 @@ colors.tex: ../../_sass/_colors.scss ../../scripts/make-colors.sh
 	latexmk -pdf $<
 
 clean:
-	for e in dvi aux toc ind fdb_latexmk log ilg fls idx out bbl blg pdf; do \
-	  rm -rf *.$${e}; \
+	for t in *.tex; do \
+	  for e in dvi aux toc ind fdb_latexmk log ilg fls idx out bbl blg pdf; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
 	done
-	rm -rf colors.tex
+	rm -f colors.tex
