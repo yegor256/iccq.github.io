@@ -14,7 +14,7 @@ install:
 	gem install texqc
 
 texsc:
-	texsc *.tex
+	texsc *.tex $(wildcard parts/*.tex)
 
 texqc:
 	texqc book
