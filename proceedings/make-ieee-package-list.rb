@@ -9,7 +9,9 @@ require 'time'
 
 dir = File.expand_path(ARGV[0])
 
-year = ARGV[1].nil? ? Time.new.year : ARGV[1].to_i
+date = File.read(File.join(dir, 'date.txt')).strip
+
+year = ARGV[1].nil? ? Time.parse(date).year : ARGV[1].to_i
 
 items = []
 
@@ -69,8 +71,6 @@ items.each_with_index do |item, idx|
   item[:file] = fname
   item[:index] = idx + 1
 end
-
-date = File.read(File.join(dir, 'date.txt')).strip
 
 lines = [
   "3\t1.7",
