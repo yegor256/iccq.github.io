@@ -17,7 +17,7 @@ texsc:
 	texsc *.tex $(wildcard parts/*.tex)
 
 texqc:
-	texqc book
+	texqc book cover
 
 clean:
 	for e in toc ilg idx ind aux bbl bcf blg fdb_latexmk fls log run.xml pdf out; do rm -f "book.$${e}" "cover.$${e}"; done
