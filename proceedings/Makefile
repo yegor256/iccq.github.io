@@ -22,7 +22,8 @@ clean:
 	rm -rf _minted-article ieee-package-list *.zip
 	rm -rf svg-inkscape book.pages
 
-%.pdf: %.tex *.tex papers/*.pdf
+%.pdf: %.tex *.tex $(wildcard parts/*.tex) papers/*.pdf \
+	isbn.txt ieee-part.txt ../iccq.sty
 	latexmk -pdf $<
 
 %-cmyk.pdf: %.pdf
