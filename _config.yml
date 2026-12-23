@@ -30,6 +30,10 @@ exclude:
   - proceedings
   - cfp
   - ads
+  - scripts
+  - youtube
+  - REUSE.toml
+  - renovate.json
 
 plugins:
   - jekyll-feed
