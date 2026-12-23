@@ -17,5 +17,10 @@ https://www.iccq.ru/ecf.html?id=42
 ```
 
 Here, `42` is the ID of the paper, which you will get from organizers.
+If the paper belongs to an earlier conference, add its year to the URL:
+
+```
+https://www.iccq.ru/ecf.html?year=2025&id=29
+```
 
 If any questions, email us [team@iccq.ru](mailto:team@iccq.ru).
