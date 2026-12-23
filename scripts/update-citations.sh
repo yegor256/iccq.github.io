@@ -13,17 +13,20 @@
 #   CITE_DELAY                seconds between API calls (default 1.2)
 #
 # The script reads each pages/YYYY.md file, finds every
-#   [![semanticscholar logo](/images/semanticscholar.svg)N](https://scholar.google.com/scholar?...){:.semanticscholar}
-# link, and refreshes N from Semantic Scholar.
+#   [![semanticscholar logo](/images/semanticscholar.svg)N](URL){:.semanticscholar}
+# link, and refreshes N from Semantic Scholar. The URL is either
+# https://www.semanticscholar.org/paper/... or
+# https://scholar.google.com/scholar?...
 #
 # Resolution order for each paper:
-#   1. DOI in the scholar?q=doi:... URL
-#   2. DOI inferred from a sibling https://ieeexplore.ieee.org/document/NNNN link
-#   3. Title from the preceding **Bold** markdown line, searched on
+#   1. Paper ID in the semanticscholar.org/paper/... URL
+#   2. DOI in the scholar?q=doi:... URL
+#   3. DOI inferred from a sibling https://ieeexplore.ieee.org/document/NNNN link
+#   4. Title from the preceding **Bold** markdown line, searched on
 #      Semantic Scholar (citation URLs in the markdown may be wrong,
 #      so the title is the most reliable identifier we have).
 #
-# The Scholar URL is left untouched; only the count is updated.
+# The URL is left untouched; only the count is updated.
 
 set -e
 
@@ -86,12 +89,15 @@ def get(url, params=None, retries=3):
             return None
     return None
 
-def count_by_doi(doi):
-    data = get(f'{API}/paper/DOI:{urllib.parse.quote(doi, safe="")}',
+def count_by_id(paper):
+    data = get(f'{API}/paper/{paper}',
                params={'fields': 'citationCount,title'})
     if not data:
         return None
     return data.get('citationCount')
+
+def count_by_doi(doi):
+    return count_by_id(f'DOI:{urllib.parse.quote(doi, safe="")}')
 
 def count_by_title(title):
     data = get(f'{API}/paper/search/match',
@@ -106,7 +112,7 @@ def count_by_title(title):
 
 CITE_RE = re.compile(
     r'\[!\[semanticscholar logo\]\(/images/semanticscholar\.svg\)(\d+)\]'
-    r'\((https://scholar\.google\.com/scholar\?[^)]+)\)\{:\.semanticscholar\}'
+    r'\((https://(?:scholar\.google\.com/scholar\?|www\.semanticscholar\.org/paper/)[^)]+)\)\{:\.semanticscholar\}'
 )
 TITLE_RE = re.compile(r'^\*\*([^*][^\n]+?)\*\*\s*$', re.MULTILINE)
 IEEE_DOC_RE = re.compile(r'ieeexplore\.ieee\.org/document/(\d+)')
@@ -124,9 +130,19 @@ def doi_from_url(scholar_url):
     m = re.search(r'q=doi:([^&]+)', scholar_url)
     return urllib.parse.unquote(m.group(1)) if m else None
 
-def resolve_count(year, scholar_url, title, ieee_doc):
+def paper_from_url(url):
+    m = re.search(r'semanticscholar\.org/paper/(?:[^/]+/)?([0-9a-f]{40})', url)
+    return m.group(1) if m else None
+
+def resolve_count(year, url, title, ieee_doc):
+    paper = paper_from_url(url)
+    if paper:
+        n = count_by_id(paper)
+        time.sleep(DELAY)
+        if n is not None:
+            return n, 'paper-from-url', paper
     sources = []
-    doi = doi_from_url(scholar_url)
+    doi = doi_from_url(url)
     if doi:
         sources.append(('doi-from-url', doi))
     if ieee_doc and (not doi or not doi.endswith(ieee_doc)):
@@ -182,5 +198,7 @@ for filepath in year_files:
             f.write(content)
         print(f'  [{year}] file updated ({len(edits)} change(s))')
 
+if not total_seen:
+    sys.exit(f'No citation badges found in {pages_dir}')
 print(f'\nDone. Saw {total_seen}; updated {total_updated}; unresolved {total_unresolved}.')
 PYEOF
