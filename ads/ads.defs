@@ -5,7 +5,9 @@ TEXS=$(filter-out colors.tex,$(wildcard *.tex))
 PDFS=$(TEXS:.tex=.pdf)
 
 .NOTINTERMEDIATE:
+.DELETE_ON_ERROR:
 .ONESHELL:
+.SHELLFLAGS := -e -c
 
 all: $(PDFS)
 
