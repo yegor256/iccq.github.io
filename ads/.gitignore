@@ -7,5 +7,6 @@
 *.log
 *.out
 *.pdf
+*.pdf.jpeg
 colors.tex
 consolas.ttf
