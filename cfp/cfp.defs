@@ -4,6 +4,7 @@
 TEXS=$(filter-out colors.tex,$(wildcard *.tex))
 PDFS=$(TEXS:.tex=.pdf)
 
+.DELETE_ON_ERROR:
 .ONESHELL:
 
 all: $(PDFS)
