@@ -3,7 +3,7 @@
 [![jekyll](https://github.com/yegor256/iccq.github.io/actions/workflows/jekyll.yml/badge.svg)](https://github.com/yegor256/iccq.github.io/actions/workflows/jekyll.yml)
 
 You are welcome to submit corrections to this web site.
-In order to do that, you will need [Ruby] 2.3+ and [Bundler] installed.
+In order to do that, you will need [Ruby] 3.2+ and [Bundler] installed.
 Then, run this:
 
 ```bash
