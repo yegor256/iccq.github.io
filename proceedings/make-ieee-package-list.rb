@@ -18,7 +18,7 @@ items = []
 
 cover = Shellwords.escape(File.join(dir, 'cover.pdf'))
 book = Shellwords.escape(File.join(dir, 'book.pdf'))
-width = qbash("identify -verbose #{cover} | grep 'geometry' | sed -E 's/[^0-9]/ /g' | xargs | cut -f1 -d' '").strip.to_i
+width = qbash("identify -verbose #{cover} | grep 'geometry' | sed -E 's/[^0-9]/ /g' | xargs | cut -f1 -d' '", opts: ['-o', 'pipefail']).strip.to_i
 qbash("pdfcrop --margins '-#{width / 2 + 50} 0 0 0' #{cover} cover.pdf")
 items << { file: 'cover.pdf', type: 'front-cover', ecf: 'NA', ecf_id: '' }
 
