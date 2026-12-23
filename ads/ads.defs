@@ -26,7 +26,14 @@ colors.tex: ../../_sass/_colors.scss ../../scripts/make-colors.sh
 	esac
 
 clean:
-	for e in dvi aux toc ind fdb_latexmk log ilg fls idx out jpg pdf bak jpeg png pre ttf; do \
-	  rm -rf *.$${e}; \
+	for t in *.tex; do \
+	  for e in dvi aux toc ind fdb_latexmk log ilg fls idx out pdf; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
 	done
-	rm -rf ${PDFS} colors.tex
+	for t in *[0-9]x[0-9]*.tex; do \
+	  for e in pdf.bak pdf.pre png; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
+	done
+	rm -f colors.tex

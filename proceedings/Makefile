@@ -20,9 +20,9 @@ texqc:
 	texqc book
 
 clean:
-	rm -rf *.toc *.ilg *.idx *.ind *.aux *.bbl *.bcf *.blg *.fdb_latexmk *.fls *.log *.run.xml *.pdf *.out
-	rm -rf _minted-article ieee-package-list *.zip
-	rm -rf svg-inkscape book.pages
+	for e in toc ilg idx ind aux bbl bcf blg fdb_latexmk fls log run.xml pdf out; do rm -f "book.$${e}" "cover.$${e}"; done
+	rm -f book.pages book-cmyk.pdf cover-cmyk.pdf booklet.pdf "$$(cat ieee-record.txt)_$$(cat ieee-part.txt).zip"
+	rm -rf ieee-package-list svg-inkscape
 
 %.pdf: %.tex *.tex $(wildcard parts/*.tex) papers/*.pdf \
 	isbn.txt ieee-part.txt ../iccq.sty \
