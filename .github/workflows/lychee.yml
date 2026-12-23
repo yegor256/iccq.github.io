@@ -10,6 +10,8 @@ name: lychee
   pull_request:
     branches:
       - master
+permissions:
+  contents: read
 jobs:
   lychee:
     timeout-minutes: 10
