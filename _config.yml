@@ -27,6 +27,7 @@ exclude:
   - Gemfile.lock
   - Gemfile
   - LICENSE.txt
+  - LICENSES
   - proceedings
   - cfp
   - ads
