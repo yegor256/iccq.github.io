@@ -6,3 +6,7 @@ cristal = "cristal"
 Neum = "Neum"
 Normale = "Normale"
 SOM = "SOM"
+
+# Ordinal suffix used by the LaTeX cover generator (2nd).
+[type.tex.extend-words]
+nd = "nd"
