@@ -78,7 +78,7 @@ lines = [
   'yegor256@gmail.com',
   '+79855806546',
   "ICCQ #{year}",
-  'Moscow, Russia',
+  File.read(File.join(dir, 'location.txt')).strip,
   "#{date} #{date}\r\n",
   'Final',
   File.read(File.join(dir, 'ieee-record.txt')).strip,
