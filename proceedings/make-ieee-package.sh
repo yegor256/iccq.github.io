@@ -10,6 +10,6 @@ mkdir ieee-package-list
 cat ieee-package-list/package.txt
 zip="$(cat ieee-record.txt)_$(cat ieee-part.txt)"
 rm -rf "${zip}" "${zip}.zip"
+trap 'rm -rf "${zip}"' EXIT
 cp -r ieee-package-list "${zip}"
 zip -r "${zip}.zip" "${zip}"
-rm -rf "${zip}"
