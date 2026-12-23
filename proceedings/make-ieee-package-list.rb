@@ -50,7 +50,7 @@ pages.each do |pg|
   last = pg[1][:last]
   qbash("pdfseparate #{File.join(dir, 'book.pdf')} -f #{first} -l #{last} %d.pdf")
   fname = "research-paper-#{pid}.pdf"
-  qbash("qpdf --warning-exit-0 --min-version=1.5 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
+  qbash("qpdf --warning-exit-0 --min-version=1.7 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
   v = qbash("file #{fname}")
   raise "qpdf produced incorrect version: #{v}" unless v.include?('version 1.7')
   (first..last).each { |p| FileUtils.rm("#{p}.pdf") }
