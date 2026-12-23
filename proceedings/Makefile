@@ -24,7 +24,8 @@ clean:
 	rm -rf svg-inkscape book.pages
 
 %.pdf: %.tex *.tex $(wildcard parts/*.tex) papers/*.pdf \
-	isbn.txt ieee-part.txt ../iccq.sty
+	isbn.txt ieee-part.txt ../iccq.sty \
+	../images/*.pdf ../../images/logo/logo.pdf ../../images/partners/*.svg ../../cfp/*.pdf
 	latexmk -pdf $<
 
 %-cmyk.pdf: %.pdf
