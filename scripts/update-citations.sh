@@ -19,7 +19,9 @@
 # https://scholar.google.com/scholar?...
 #
 # Resolution order for each paper:
-#   1. Paper ID in the semanticscholar.org/paper/... URL
+#   1. Paper ID in the semanticscholar.org/paper/... URL; if its lookup
+#      fails, the badge stays unresolved and nothing else is tried
+# The fallbacks below apply only to Google Scholar links:
 #   2. DOI in the scholar?q=doi:... URL
 #   3. DOI inferred from a sibling https://ieeexplore.ieee.org/document/NNNN link
 #   4. Title from the preceding **Bold** markdown line, searched on
@@ -139,8 +141,7 @@ def resolve_count(year, url, title, ieee_doc):
     if paper:
         n = count_by_id(paper)
         time.sleep(DELAY)
-        if n is not None:
-            return n, 'paper-from-url', paper
+        return n, 'paper-from-url', paper
     sources = []
     doi = doi_from_url(url)
     if doi:
