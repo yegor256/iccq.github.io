@@ -26,7 +26,8 @@
 #   3. DOI inferred from a sibling https://ieeexplore.ieee.org/document/NNNN link
 #   4. Title from the preceding **Bold** markdown line, searched on
 #      Semantic Scholar (citation URLs in the markdown may be wrong,
-#      so the title is the most reliable identifier we have).
+#      so the title is the most reliable identifier we have); a hit
+#      with a different title is ignored
 #
 # The URL is left untouched; only the count is updated.
 
@@ -101,14 +102,17 @@ def count_by_id(paper):
 def count_by_doi(doi):
     return count_by_id(f'DOI:{urllib.parse.quote(doi, safe="")}')
 
+def same(left, right):
+    return re.sub(r'[\W_]+', '', left.lower()) == re.sub(r'[\W_]+', '', right.lower())
+
 def count_by_title(title):
     data = get(f'{API}/paper/search/match',
                params={'query': title, 'fields': 'citationCount,title'})
-    if data and data.get('data'):
+    if data and data.get('data') and same(title, data['data'][0].get('title') or ''):
         return data['data'][0].get('citationCount')
     data = get(f'{API}/paper/search',
                params={'query': title, 'limit': 1, 'fields': 'citationCount,title'})
-    if data and data.get('data'):
+    if data and data.get('data') and same(title, data['data'][0].get('title') or ''):
         return data['data'][0].get('citationCount')
     return None
 
