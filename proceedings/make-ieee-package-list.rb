@@ -40,7 +40,7 @@ File.readlines(File.join(dir, 'book.toc')).each do |t|
   last = tail.nil? ? first : tail[:last]
   qbash("pdfseparate #{book} -f #{first} -l #{last} %d.pdf")
   fname = format('%s.pdf', title.downcase.gsub(/[^a-z]/, '-').gsub(/--/, '-'))
-  qbash("qpdf --warning-exit-0 --min-version=1.5 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
+  qbash("qpdf --warning-exit-0 --min-version=1.7 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
   (first..last).each { |p| FileUtils.rm("#{p}.pdf") }
   type = 'commentary'
   type = 'toc' if fname.include?('contents')
