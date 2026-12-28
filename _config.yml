@@ -24,6 +24,7 @@ timezone: Europe/Moscow
 permalink: :year-:month-:day-:title.html
 exclude:
   - README.md
+  - CLAUDE.md
   - Gemfile.lock
   - Gemfile
   - LICENSE.txt
