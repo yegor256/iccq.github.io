@@ -5,16 +5,23 @@
 
 require 'fileutils'
 require 'qbash'
+require 'shellwords'
 require 'time'
 
 dir = File.expand_path(ARGV[0])
 
-year = ARGV[1].nil? ? Time.new.year : ARGV[1].to_i
+date = File.read(File.join(dir, 'date.txt')).strip
+
+year = ARGV[1].nil? ? Time.parse(date).year : ARGV[1].to_i
 
 items = []
 
-width = qbash("identify -verbose #{File.join(dir, 'cover.pdf')} | grep 'geometry' | sed -E 's/[^0-9]/ /g' | xargs | cut -f1 -d' '").strip.to_i
-qbash("pdfcrop --margins '-#{width / 2 + 50} 0 0 0' #{File.join(dir, 'cover.pdf')} cover.pdf")
+cover = Shellwords.escape(File.join(dir, 'cover.pdf'))
+book = Shellwords.escape(File.join(dir, 'book.pdf'))
+width = qbash("identify -verbose #{cover} | grep 'geometry' | sed -E 's/[^0-9]/ /g' | xargs | cut -f1 -d' '", opts: ['-o', 'pipefail']).strip.to_i
+qbash("pdfcrop --margins '-#{width / 2 + 50} 0 0 0' #{cover} cropped.pdf")
+qbash('qpdf --warning-exit-0 --min-version=1.7 cropped.pdf cover.pdf')
+FileUtils.rm('cropped.pdf')
 items << { file: 'cover.pdf', type: 'front-cover', ecf: 'NA', ecf_id: '' }
 
 pages = {}
@@ -28,14 +35,14 @@ end
 
 File.readlines(File.join(dir, 'book.toc')).each do |t|
   next unless t.start_with?('\contentsline {section}')
-  m = t.scan(/\{([^\}]+)\}*/)
+  m = t.gsub(/(?!\\contentsline)\\[a-z]+ *\{([^{}]*)\}/i, '\1').scan(/\{([^\}]+)\}*/)
   title = m[1][0].strip
   first = m[2][0].strip.to_i
   tail = pages.values.find { |p| p[:first] == first }
   last = tail.nil? ? first : tail[:last]
-  qbash("pdfseparate #{File.join(dir, 'book.pdf')} -f #{first} -l #{last} %d.pdf")
-  fname = format('%s.pdf', title.downcase.gsub(/[^a-z]/, '-').gsub(/--/, '-'))
-  qbash("qpdf --warning-exit-0 --min-version=1.5 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
+  qbash("pdfseparate #{book} -f #{first} -l #{last} %d.pdf")
+  fname = format('%s.pdf', title.downcase.gsub(/[^a-z]/, '-').gsub(/-+/, '-'))
+  qbash("qpdf --warning-exit-0 --min-version=1.7 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
   (first..last).each { |p| FileUtils.rm("#{p}.pdf") }
   type = 'commentary'
   type = 'toc' if fname.include?('contents')
@@ -48,9 +55,9 @@ pages.each do |pg|
   next unless pid =~ /^[0-9]+$/
   first = pg[1][:first]
   last = pg[1][:last]
-  qbash("pdfseparate #{File.join(dir, 'book.pdf')} -f #{first} -l #{last} %d.pdf")
+  qbash("pdfseparate #{book} -f #{first} -l #{last} %d.pdf")
   fname = "research-paper-#{pid}.pdf"
-  qbash("qpdf --warning-exit-0 --min-version=1.5 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
+  qbash("qpdf --warning-exit-0 --min-version=1.7 --empty --pages #{(first..last).map { |p| "#{p}.pdf" }.join(' ')} -- #{fname}")
   v = qbash("file #{fname}")
   raise "qpdf produced incorrect version: #{v}" unless v.include?('version 1.7')
   (first..last).each { |p| FileUtils.rm("#{p}.pdf") }
@@ -70,15 +77,13 @@ items.each_with_index do |item, idx|
   item[:index] = idx + 1
 end
 
-date = File.read(File.join(dir, 'date.txt')).strip
-
 lines = [
   "3\t1.7",
   'Yegor Bugayenko',
   'yegor256@gmail.com',
   '+79855806546',
   "ICCQ #{year}",
-  'Moscow, Russia',
+  File.read(File.join(dir, 'location.txt')).strip,
   "#{date} #{date}\r\n",
   'Final',
   File.read(File.join(dir, 'ieee-record.txt')).strip,
