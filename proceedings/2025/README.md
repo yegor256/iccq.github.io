@@ -16,8 +16,10 @@ You need to have (they all are Homebrew installable)
 [`exiftool`](https://exiftool.org/install.html),
 [`aspell`](http://aspell.net/),
 [`gs`](https://www.ghostscript.com/),
+[`imagemagick`](https://imagemagick.org/),
+[`inkscape`](https://inkscape.org/),
 LaTeX,
-Ruby 2.6+,
+Ruby 3.3+,
 and
 [Bundler](https://bundler.io/)
 installed.

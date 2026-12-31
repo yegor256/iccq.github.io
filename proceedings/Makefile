@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2020-2026 Yegor Bugayenko
 # SPDX-License-Identifier: MIT
 
+.DELETE_ON_ERROR:
 .PHONY: all test clean install texsc texqc ieee
 
 all: book.pdf cover.pdf texsc texqc ieee booklet.pdf book-cmyk.pdf cover-cmyk.pdf
@@ -8,21 +9,24 @@ all: book.pdf cover.pdf texsc texqc ieee booklet.pdf book-cmyk.pdf cover-cmyk.pd
 test: all
 
 install:
+	gem install qbash
 	gem install texsc
 	gem install texqc
 
 texsc:
-	texsc *.tex
+	texsc *.tex $(wildcard parts/*.tex)
 
 texqc:
-	texqc book
+	texqc book cover
 
 clean:
-	rm -rf *.toc *.ilg *.idx *.ind *.aux *.bbl *.bcf *.blg *.fdb_latexmk *.fls *.log *.run.xml *.pdf *.out
-	rm -rf _minted-article ieee-package-list *.zip
-	rm -rf svg-inkscape book.pages
+	for e in toc ilg idx ind aux bbl bcf blg fdb_latexmk fls log run.xml pdf out; do rm -f "book.$${e}" "cover.$${e}"; done
+	rm -f book.pages book-cmyk.pdf cover-cmyk.pdf booklet.pdf "$$(cat ieee-record.txt)_$$(cat ieee-part.txt).zip"
+	rm -rf ieee-package-list svg-inkscape
 
-%.pdf: %.tex *.tex papers/*.pdf
+%.pdf: %.tex *.tex $(wildcard parts/*.tex) papers/*.pdf \
+	isbn.txt ieee-part.txt ../iccq.sty \
+	../images/*.pdf ../../images/logo/logo.pdf ../../images/partners/*.svg ../../cfp/*.pdf
 	latexmk -pdf $<
 
 %-cmyk.pdf: %.pdf
@@ -32,8 +36,10 @@ clean:
 
 ieee: ieee-package-list/package.txt
 
-ieee-package-list/package.txt: book.pdf cover.pdf Makefile
+ieee-package-list/package.txt: book.pdf cover.pdf Makefile \
+	date.txt location.txt ieee-record.txt ieee-part.txt issn.txt isbn.txt \
+	../make-ieee-package-list.rb ../make-ieee-package.sh
 	../make-ieee-package.sh
 
 booklet.pdf: ieee
-	qpdf --empty --pages ieee-package-list/*.pdf -- iccq-2021-booklet.pdf
+	qpdf --empty --pages ieee-package-list/*.pdf -- $@

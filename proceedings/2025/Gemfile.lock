@@ -2,12 +2,21 @@ GEM
   remote: https://rubygems.org/
   specs:
     backtrace (0.4.1)
+    elapsed (0.3.2)
+      loog (~> 0.6)
+      tago (~> 0.1)
     ellipsized (0.3.0)
     logger (1.7.0)
     loog (0.8.0)
       ellipsized
       logger (~> 1.0)
+    qbash (0.8.4)
+      backtrace (> 0)
+      elapsed (> 0)
+      loog (> 0)
+      tago (> 0)
     slop (4.10.1)
+    tago (0.7.0)
     texqc (0.9.1)
       backtrace (~> 0.4)
       loog (~> 0.8)
@@ -22,6 +31,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  qbash
   texqc
   texsc
 

@@ -1,6 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "automerge": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "rubygems",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "gem install(?: [\\w:.-]+)+",
+        "(?<depName>[\\w.-]+):(?<currentValue>\\d[\\w.]*)"
+      ],
+      "matchStringsStrategy": "recursive"
+    }
+  ],
   "extends": [
     "config:base"
   ],

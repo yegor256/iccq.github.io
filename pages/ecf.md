@@ -157,18 +157,12 @@ var data = {
 };
 $(function() {
   let p = new URLSearchParams(window.location.search);
-  let d = data[2026];
-  if (d == undefined) {
-    window.location.href = "/ecf-help.html";
-  }
-  let id = p.get('id');
-  if (id == undefined) {
-    window.location.href = "/ecf-help.html";
-  }
-  aid = parseInt(id);
-  var details = d.papers[aid];
+  let d = data[parseInt(p.get('year') || 2026)];
+  let aid = parseInt(p.get('id'));
+  let details = d && d.papers[aid];
   if (details == undefined) {
     window.location.href = "/ecf-help.html";
+    return;
   }
   $('input[name="ArtSource"]').val(d.record);
   $('input[name="PubTitle"]').val(d.title);

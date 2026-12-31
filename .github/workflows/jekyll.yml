@@ -6,6 +6,8 @@ name: jekyll
 'on':
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
 permissions:
   contents: write
 jobs:
@@ -22,6 +24,7 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Deploy
+        if: github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

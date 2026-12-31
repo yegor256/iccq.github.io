@@ -13,7 +13,8 @@ all: $(PDFS)
 	convert $@.bak $@.jpeg
 
 clean:
-	for e in dvi aux toc ind fdb_latexmk log ilg fls idx out; do \
-	  rm -rf *.$${e}; \
+	for t in *.tex; do \
+	  for e in dvi aux toc ind fdb_latexmk log ilg fls idx out pdf pdf.bak pdf.jpeg; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
 	done
-	rm -rf ${PDFS}
