@@ -13,6 +13,7 @@ name: xcop
       - '**.xhtml'
       - '**.html'
       - '**.xsd'
+      - '**.svg'
       - '.github/workflows/xcop.yml'
   pull_request:
     branches:
@@ -23,11 +24,15 @@ name: xcop
       - '**.xhtml'
       - '**.html'
       - '**.xsd'
+      - '**.svg'
       - '.github/workflows/xcop.yml'
+permissions:
+  contents: read
 jobs:
   xcop:
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - uses: g4s8/xcop-action@master
+      - run: sudo gem install xcop:0.11.3
+      - run: xcop --include='**/*.svg' .

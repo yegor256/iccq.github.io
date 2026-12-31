@@ -10,10 +10,16 @@ name: pdd
   pull_request:
     branches:
       - master
+permissions:
+  contents: read
 jobs:
   pdd:
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - uses: volodya-lombrozo/pdd-action@master
+      - run: |
+          sudo apt-get update --yes --fix-missing
+          sudo apt-get install --yes libmagic-dev
+      - run: sudo gem install pdd:0.24.2
+      - run: pdd --file=/dev/null

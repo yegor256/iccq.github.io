@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2020-2026 Yegor Bugayenko
 # SPDX-License-Identifier: MIT
 
+.DELETE_ON_ERROR:
 .ONESHELL:
 .SHELLFLAGS := -e -o pipefail -c
 SHELL := bash
