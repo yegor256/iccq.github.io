@@ -4,7 +4,7 @@
 SUBDIRS=$(shell find . -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' | sort)
 
 all:
-	for d in $(SUBDIRS); do $(MAKE) -C $$d; done
+	for d in $(SUBDIRS); do $(MAKE) -C $$d || exit $$?; done
 
 collect:
 	mkdir -p output
@@ -13,4 +13,4 @@ collect:
 	done
 
 clean:
-	for d in $(SUBDIRS); do $(MAKE) -C $$d clean; done
+	for d in $(SUBDIRS); do $(MAKE) -C $$d clean || exit $$?; done

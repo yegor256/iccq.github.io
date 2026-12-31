@@ -5,7 +5,9 @@ TEXS=$(filter-out colors.tex,$(wildcard *.tex))
 PDFS=$(TEXS:.tex=.pdf)
 
 .NOTINTERMEDIATE:
+.DELETE_ON_ERROR:
 .ONESHELL:
+.SHELLFLAGS := -e -c
 
 all: $(PDFS)
 
@@ -14,17 +16,24 @@ colors.tex: ../../_sass/_colors.scss ../../scripts/make-colors.sh
 
 %.pdf: %.tex colors.tex ../ad.cls
 	TEXINPUTS=.:..: latexmk -pdf $<
-	if [[ $@ =~ [0-9]+x[0-9]+.pdf ]]; then
-		dim=$$(echo $@ | sed s/.pdf// | sed 's/^.\+-//')
+	case $@ in *[0-9]x[0-9]*.pdf)
+		dim=$$(echo $@ | sed s/.pdf// | sed 's/^.*-//')
 		width=$$(echo "$${dim}" | cut -d 'x' -f 1)
 		height=$$(echo "$${dim}" | cut -d 'x' -f 2)
 		cp $@ $@.bak
 		gs -dNoOutputFonts -sDEVICE=pdfwrite -o $@.pre $@
 		pdftoppm -singlefile -f 1 -png -r 72 -scale-to-x "$${width}" -scale-to-y "$${height}" $@.pre $(basename $@)
-	fi
+	esac
 
 clean:
-	for e in dvi aux toc ind fdb_latexmk log ilg fls idx out jpg pdf bak jpeg png pre ttf; do \
-	  rm -rf *.$${e}; \
+	for t in *.tex; do \
+	  for e in dvi aux toc ind fdb_latexmk log ilg fls idx out pdf; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
 	done
-	rm -rf ${PDFS} colors.tex
+	for t in *[0-9]x[0-9]*.tex; do \
+	  for e in pdf.bak pdf.pre png; do \
+	    rm -f "$${t%.tex}.$${e}"; \
+	  done; \
+	done
+	rm -f colors.tex

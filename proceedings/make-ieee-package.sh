@@ -9,7 +9,7 @@ mkdir ieee-package-list
 (cd ieee-package-list && ruby ../../make-ieee-package-list.rb ..)
 cat ieee-package-list/package.txt
 zip="$(cat ieee-record.txt)_$(cat ieee-part.txt)"
+rm -rf "${zip}" "${zip}.zip"
+trap 'rm -rf "${zip}"' EXIT
 cp -r ieee-package-list "${zip}"
-rm -rf "${zip}.zip"
 zip -r "${zip}.zip" "${zip}"
-rm -rf "${zip}"
