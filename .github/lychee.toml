@@ -51,11 +51,14 @@ exclude = [
   "sberbank\\.(com|ru)",
   "yuiza\\.org",
   "english\\.cqu\\.edu\\.cn",
-  "area67\\.cs\\.ucf\\.edu",
   "diag\\.uniroma1\\.it",
   "cristal\\.univ-lille\\.fr",
   "ufpe\\.br",
   "uchile\\.cl",
   "gnu\\.org",
-  "ghostscript\\.com"
+  "ghostscript\\.com",
+  "mipt\\.ru",
+  "omu\\.edu\\.ly",
+  "bmstu\\.ru",
+  "ece\\.cmu\\.edu"
 ]

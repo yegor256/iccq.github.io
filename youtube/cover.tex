@@ -1,0 +1,63 @@
+% SPDX-FileCopyrightText: Copyright (c) 2020-2026 Yegor Bugayenko
+% SPDX-License-Identifier: MIT
+
+\documentclass{ad}
+\adsetup{paperwidth=1280bp, paperheight=720bp, margin=0bp}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\TPHorizModule}{1bp}
+\setlength{\TPVertModule}{1bp}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\ordinal}[1]{#1\ifcase#1\or st\or nd\or rd\else th\fi}
+\newsavebox{\credit}
+\newcount\percent
+\newcommand{\compose}[1]{%
+  \sbox{\credit}{\begin{minipage}[b]{588bp}
+    \raggedright
+    \color{white}
+    \fontsize{\the\dimexpr63pt*#1/100}{\the\dimexpr72pt*#1/100}\selectfont \speaker\par
+    \vspace*{\dimexpr60bp*#1/100}
+    \fontsize{\the\dimexpr50pt*#1/100}{\the\dimexpr54pt*#1/100}\selectfont \talk\par
+  \end{minipage}}}
+\input{details.tex}
+\begin{document}
+\null
+
+\begin{textblock}{640}(0,0)
+  \textcolor{red}{\rule{640bp}{720bp}}
+\end{textblock}
+
+\begin{textblock}{312}(31,32)
+  \includegraphics[width=312bp]{photo}
+\end{textblock}
+
+\percent=100
+\compose{\the\percent}
+\typeout{Credit height is \the\dimexpr\ht\credit+\dp\credit\relax}
+\loop\ifdim\dimexpr\ht\credit+\dp\credit\relax>285bp
+  \advance\percent by -5
+  \ifnum\percent<50 \errmessage{The speaker and the talk do not fit under the photo}\fi
+  \compose{\the\percent}
+\repeat
+\begin{textblock}{588}[0,1](31,675)
+  \usebox{\credit}
+\end{textblock}
+
+\begin{textblock}{151}[1,0](1250,30)
+  \includegraphics[width=151bp]{../images/logo/logo}
+\end{textblock}
+
+\begin{textblock}{542}[1,1](1250,674)
+  \fontsize{50}{54}\selectfont
+  \raggedleft
+  \color{black}
+  The \ordinal{\the\numexpr\edition-2020\relax} \\
+  International \\
+  Conference on Code \\
+  Quality (ICCQ'\the\numexpr\edition-2000\relax) \\[54bp]
+  \schedule \\
+  \venue
+\end{textblock}
+
+\end{document}
