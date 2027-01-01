@@ -19,3 +19,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/test_update_citations.py
+      - run: python3 scripts/test_ieee_package.py
