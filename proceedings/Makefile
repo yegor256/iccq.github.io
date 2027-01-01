@@ -34,9 +34,12 @@ clean:
 		-sColorConversionStrategy=CMYK -dProcessColorModel=/DeviceCMYK \
 		-sOutputFile=$@ $<
 
-ieee: ieee-package-list/package.txt
+ieee_zip = $(file <ieee-record.txt)_$(file <ieee-part.txt).zip
 
-ieee-package-list/package.txt: book.pdf cover.pdf Makefile \
+ieee: $(ieee_zip) ieee-package-list/package.txt
+
+# The packaging script creates both outputs in one invocation.
+$(ieee_zip) ieee-package-list/package.txt &: book.pdf cover.pdf Makefile \
 	date.txt location.txt ieee-record.txt ieee-part.txt issn.txt isbn.txt \
 	../make-ieee-package-list.rb ../make-ieee-package.sh
 	../make-ieee-package.sh
